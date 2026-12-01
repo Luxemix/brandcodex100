@@ -28,7 +28,7 @@
     document.head.appendChild(script);
     if (window.bcInitPosthog) window.bcInitPosthog();
   }
-  const allowed = new Set(['brand', 'aesthetic', 'price_tier', 'filter_type', 'filter_value', 'results_count', 'view_name', 'sort_value', 'link_url', 'link_type', 'rank', 'percent']);
+  const allowed = new Set(['brand', 'aesthetic', 'price_tier', 'filter_type', 'filter_value', 'results_count', 'view_name', 'sort_value', 'link_url', 'link_type', 'rank', 'percent', 'look_id', 'look_name', 'page']);
   window.bcTrack = function (name, values = {}) {
     const clean = {page: 'brand_index', page_location: safePage(), transport_type: 'beacon'};
     for (const [key, value] of Object.entries(values)) if (allowed.has(key)) clean[key] = value;
