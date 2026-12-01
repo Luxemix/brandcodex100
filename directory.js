@@ -42,7 +42,7 @@ function renderWorlds() {
 function brandCard(brand) {
   const [cover, ink] = colors[brand.worlds[0]] || ['#e5ded2','#594d3f'];
   return `<article class="brand-card" data-record="${esc(brand.id)}">
-    <div class="brand-cover ${brand.image ? 'has-photo' : ''}" style="--cover:${cover};--cover-ink:${ink}">${brand.image ? `<img class="brand-photo" src="${safeLink(brand.image)}" alt="Existing style reference for ${esc(brand.name)}; not a brand product photo" width="600" height="500" loading="lazy" decoding="async">` : ''}<span class="cover-label">${esc(brand.worlds.join(' · '))}</span><div class="cover-title"><h3 class="brand-title">${esc(brand.name)}</h3><span class="photo-caption">${brand.image ? 'Style reference' : 'Photo to come'}</span></div></div>
+    <div class="brand-cover ${brand.image ? 'has-photo' : ''}" style="--cover:${cover};--cover-ink:${ink}">${brand.image ? `<img class="brand-photo" src="${safeLink(brand.image)}" alt="${esc(brand.imageAlt || `Existing style reference for ${brand.name}; not a brand product photo`)}" width="600" height="500" loading="lazy" decoding="async">` : ''}<span class="cover-label">${esc(brand.worlds.join(' · '))}</span><div class="cover-title"><h3 class="brand-title">${esc(brand.name)}</h3><span class="photo-caption">${brand.image ? (brand.imageKind === 'brand-product' ? 'From the brand' : 'Style reference') : 'Photo to come'}</span></div></div>
     <div class="brand-body"><div class="brand-meta"><span>${esc(brand.location || 'Explore the collection')}</span><span class="price-badge ${brand.priceVerified ? '' : 'pending'}">${priceLabel(brand)}</span></div>
     <p class="brand-description">${esc(brand.description)}</p><div class="tags">${tags(brand.tags['Product strengths'].slice(0, 3))}</div>
     ${brand.name === 'Ille de Cocos' ? '<p class="status-note">Current shop availability unconfirmed</p>' : ''}
@@ -89,12 +89,12 @@ function sampleTable(sample) {
 function showBrand(id) {
   const brand = catalog.brands.find(item => item.id === id);
   if (!brand) return;
-  if (id === 'aritzia') {
+  if (id === 'aritzia' || id === 'tibi') {
     const from = location.pathname + location.search + location.hash;
     try {
-      sessionStorage.setItem('bc_aritzia_return', JSON.stringify({url: from, query: filters.q}));
+      sessionStorage.setItem('bc_aritzia_return', JSON.stringify({url: from, query: filters.q, brand: id}));
     } catch {}
-    location.assign('/brands/aritzia/?from=' + encodeURIComponent(from));
+    location.assign('/brands/' + id + '/?from=' + encodeURIComponent(from));
     return;
   }
   const pricing = brand.priceVerified ? `<p><strong>${esc(brand.priceTier)} · $${Number(brand.median).toLocaleString('en-US')} sample median</strong></p><p>Price sample checked: ${esc(brand.checked)}. This describes a five-style sample, not every item or today’s stock.</p>${brand.priceSample.length ? sampleTable(brand.priceSample) : `<p>The five-style sample was checked on the date above.</p>`}` : `<p><strong>Price under review</strong></p><p>${esc(brand.exception?.reason || 'A comparable current clothing sample is not yet verified.')}</p>${brand.exception?.operating_status ? `<p>${esc(brand.exception.operating_status)}</p>` : ''}`;
