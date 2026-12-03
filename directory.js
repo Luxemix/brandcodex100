@@ -83,26 +83,17 @@ function fillControls() {
   $('#sort').value = sort;
 }
 function updateControls() { Object.entries(controls).forEach(([key,id]) => { document.getElementById(id).value = filters[key] || ''; }); }
-function sampleTable(sample) {
-  return `<table class="sample-table"><caption>Five-style clothing sample · USD</caption><thead><tr><th scope="col">Style / source</th><th scope="col">Price</th></tr></thead><tbody>${sample.map(item => `<tr><td><a href="${safeLink(item.url || item.source)}" target="_blank" rel="noopener noreferrer">${esc(item.item)} ↗</a></td><td>$${Number(item.usd).toLocaleString('en-US')}</td></tr>`).join('')}</tbody></table>`;
-}
 function showBrand(id) {
   const brand = catalog.brands.find(item => item.id === id);
   if (!brand) return;
-  if (id === 'aritzia' || id === 'tibi') {
-    const from = location.pathname + location.search + location.hash;
-    try {
-      sessionStorage.setItem('bc_aritzia_return', JSON.stringify({url: from, query: filters.q, brand: id}));
-    } catch {}
-    location.assign('/brands/' + id + '/?from=' + encodeURIComponent(from));
-    return;
-  }
-  const pricing = brand.priceVerified ? `<p><strong>${esc(brand.priceTier)} · $${Number(brand.median).toLocaleString('en-US')} sample median</strong></p><p>Price sample checked: ${esc(brand.checked)}. This describes a five-style sample, not every item or today’s stock.</p>${brand.priceSample.length ? sampleTable(brand.priceSample) : `<p>The five-style sample was checked on the date above.</p>`}` : `<p><strong>Price under review</strong></p><p>${esc(brand.exception?.reason || 'A comparable current clothing sample is not yet verified.')}</p>${brand.exception?.operating_status ? `<p>${esc(brand.exception.operating_status)}</p>` : ''}`;
-  $('#dialog-content').innerHTML = `<p class="eyebrow">${esc(brand.worlds.join(' · '))}</p><h2 id="dialog-title">${esc(brand.name)}</h2><p class="lede">${esc(brand.description)}</p><div class="profile-facts"><span><b>Location</b>${esc(brand.location || 'Not recorded')}</span><span><b>Founded</b>${esc(brand.founded || 'Not recorded')}</span></div><div class="profile-tags">${Object.entries(brand.tags).map(([field,values]) => `<section><h3>${esc(field)}</h3><div class="tags">${values.length ? tags(values) : '<span class="quiet">Not specified</span>'}</div></section>`).join('')}</div><details class="profile-pricing"><summary>How this price tier was checked</summary>${pricing}</details><div class="profile-links"><a class="button" href="${safeLink(brand.website)}" target="_blank" rel="noopener noreferrer">${(brand.name === 'Ille de Cocos' || brand.websiteUnconfirmed) ? 'Recorded website · availability unconfirmed' : 'Visit official website'} ↗</a></div>`;
-  $('#brand-dialog').showModal();
-  $('#brand-dialog').scrollTop = 0;
-  $('#dialog-content .profile-links a').addEventListener('click', () => track('shop_click', {...brandEvent(brand), link_url: brand.website, link_type: 'button'}));
-  track('brand_open', brandEvent(brand));
+  const from = location.pathname + location.search + location.hash;
+  try {
+    sessionStorage.setItem('bc_aritzia_return', JSON.stringify({
+      url: from, query: filters.q, brand: brand.id
+    }));
+  } catch {}
+  location.assign('/brands/' + encodeURIComponent(brand.id) +
+    '/?from=' + encodeURIComponent(from));
 }
 function filterEvent(key, value) { track('filter_change', {filter_type: key, filter_value: value || 'all', results_count: logic.select(catalog.brands, filters, sort).length}); }
 function resetFilters() { filters = logic.readFilters(new URLSearchParams(), catalog); updateControls(); renderIndex(); filterEvent('all', 'reset'); }
@@ -123,13 +114,6 @@ document.addEventListener('click', event => {
   if (button.dataset.brand) showBrand(button.dataset.brand);
   if (button.hasAttribute('data-page')) window.scrollTo({top:0, behavior:'instant'});
 });
-$('#dialog-close').addEventListener('click', () => $('#brand-dialog').close());
-$('#brand-dialog').addEventListener('click', event => {
-  if (event.target !== $('#brand-dialog')) return;
-  const rect = event.target.getBoundingClientRect();
-  if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) event.target.close();
-});
-
 fillControls(); renderIndex();
 const scrollMilestones = new Set();
 window.addEventListener('scroll', () => {

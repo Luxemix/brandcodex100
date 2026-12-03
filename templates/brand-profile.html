@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>{{brand_name}} · Brand Codex</title>
+  <meta name="description" content="{{brand_description}}">
+  <link rel="canonical" href="{{canonical_url}}">
+  <meta property="og:title" content="{{brand_name}} · Brand Codex">
+  <meta property="og:description" content="{{brand_description}}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{canonical_url}}">
+  <meta name="twitter:card" content="summary">
+  {{favicon_html}}
+  <link rel="stylesheet" href="/directory.css">
+  <link rel="stylesheet" href="/site-shell.css?v=20261031-navigation">
+  <link rel="stylesheet" href="/brands/profile.css?v=20261201">
+</head>
+<body data-brand-id="{{brand_id}}">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="codex-header">
+    <a class="codex-wordmark" href="/" aria-label="Brand Codex home">Brand Codex<span>The Aesthetic Index</span></a>
+    <nav aria-label="Main navigation"><a href="/#directory">Browse Brands</a><a href="/#outfit-picks">Outfit Picks</a></nav>
+  </header>
+  <main id="main" class="shell">
+    <a id="profile-back" class="back" href="/#directory">← Back to Browse Brands</a>
+    <p class="eyebrow">Brand profile</p>
+    <h1>{{brand_name}}</h1>
+    <p class="intro">{{brand_description}}</p>
+    <div class="profile-grid">
+      <div class="profile-media">{{brand_media_html}}</div>
+      <div class="profile-copy">
+        <p>{{price_label}}</p>
+        {{aesthetics_html}}
+        {{occasions_html}}
+        {{editorial_html}}
+        <a class="button" id="visit-brand" href="{{brand_url}}" target="_blank" rel="noopener noreferrer">{{visit_label}} ↗</a>
+        <details class="profile-details">
+          <summary>More about {{brand_name}}</summary>
+          {{brand_details_html}}
+        </details>
+      </div>
+    </div>
+    {{#has_related_looks}}
+    <section class="related-looks" id="related-looks" aria-labelledby="related-title">
+      <p class="eyebrow">Outfit ideas from LuxeMix</p>
+      <h2 id="related-title">{{related_heading}}</h2>
+      <p>Complete looks, styling notes and the pieces behind them.</p>
+      <div class="related-look-grid">{{related_cards_html}}</div>
+      {{collection_link_html}}
+    </section>
+    {{/has_related_looks}}
+  </main>
+  {{site_footer_html}}
+  {{cookie_and_policy_html}}
+  <script src="/analytics.js?v=20261130-tibi"></script>
+  <script src="/site-policies.js"></script>
+  <script src="/catalog.js"></script>
+  <script src="/brands/profile.js?v=20261201"></script>
+  {{brand_embed_scripts_html}}
+</body>
+</html>

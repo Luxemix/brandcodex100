@@ -1,0 +1,85 @@
+/* Shared brand profiles. Fonts, navigation and footer use the existing site shell. */
+body {
+  margin: 0; background: var(--bc-paper); color: var(--bc-ink);
+  font: 15px/1.5 'DM Sans', Arial, sans-serif;
+}
+.shell { max-width: 1240px; margin: auto; }
+main.shell { padding: 38px 36px 48px; }
+.eyebrow {
+  margin: 0 0 10px; color: #806239; font-size: 11px;
+  letter-spacing: .16em; text-transform: uppercase;
+}
+h1 { margin: 0 0 14px; font: 400 48px/1.15 'Playfair Display', Georgia, serif; }
+h2 { margin: 0 0 9px; font: 400 27px/1.2 'Playfair Display', Georgia, serif; }
+.intro { max-width: 720px; margin: 0 0 26px; color: var(--bc-muted); font-size: 16px; }
+.back { display: inline-block; margin-bottom: 24px; font-size: 13px; }
+.profile-grid {
+  display: grid; grid-template-columns: minmax(0,400px) minmax(0,1fr);
+  gap: 40px; align-items: start;
+}
+.profile-media, .profile-copy, .related-look-card { min-width: 0; }
+.media { overflow: hidden; background: var(--bc-soft); border: 1px solid var(--bc-line); border-radius: 2px; }
+.media img { display: block; width: 100%; height: auto; aspect-ratio: auto; object-fit: cover; }
+.media .instagram-media {
+  margin: 0 !important; width: 100% !important; max-width: 100% !important;
+  min-width: 0 !important; border: 0 !important; box-shadow: none !important;
+}
+.media blockquote {
+  height: 490px; display: flex; align-items: center; justify-content: center;
+  padding: 24px; text-align: center;
+}
+.no-photo {
+  aspect-ratio: 4/5; display: flex; flex-direction: column; align-items: center;
+  justify-content: center; gap: 14px; padding: 24px; text-align: center;
+}
+.no-photo span { font: 32px/1.3 'Playfair Display', Georgia, serif; }
+.no-photo small { color: var(--bc-muted); font-size: 12px; }
+.credit {
+  display: flex; justify-content: space-between; gap: 10px; min-height: 17px;
+  margin: 8px 0 19px; color: var(--bc-muted); font-size: 11px;
+}
+.profile-copy p { margin-top: 0; color: var(--bc-muted); }
+.profile-copy h2 { margin-top: 26px; font-size: 24px; }
+.profile-copy .tag { display: inline-block; margin: 0 6px 7px 0; padding: 5px 10px; background: var(--bc-soft); font-size: 12px; }
+.button {
+  display: inline-block; padding: 10px 18px; border: 1px solid var(--bc-ink);
+  border-radius: 5px; background: var(--bc-ink); color: #fff;
+  font: 400 12px/1.55 'DM Sans', Arial, sans-serif; text-decoration: none;
+}
+.button.secondary { background: transparent; color: var(--bc-ink); }
+.profile-copy .button { margin-top: 18px; }
+.brand-link {
+  display: inline-block; width: auto; padding: 0; border: 0; color: var(--bc-ink);
+  font: 400 11px/1.55 'DM Sans', Arial, sans-serif;
+  text-decoration: underline; text-underline-offset: 4px;
+}
+.profile-details { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--bc-line); font-size: 14px; }
+.profile-details summary { cursor: pointer; }
+.profile-details h3 { margin-top: 22px; font-size: 14px; }
+.profile-details li { margin: 8px 0; }
+.related-looks { margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--bc-line); }
+.related-look-grid {
+  display: grid; grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 24px; margin: 24px 0 30px;
+}
+.related-look-card img {
+  display: block; width: 100%; height: auto; aspect-ratio: 941/1672;
+  object-fit: contain; background: var(--bc-soft);
+}
+.related-look-card h3 { margin: 17px 0 10px; font: 400 24px/1.3 'Playfair Display', Georgia, serif; }
+.look-occasion, .qualifying-piece { font-size: 13px; }
+.related-look-card .brand-link { font-weight: 500; }
+.related-look-card:target { outline: 2px solid var(--bc-brass); outline-offset: 10px; }
+.codex-footer { font-size: 12px; }
+.footer-links button { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
+.skip:not(:focus) { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
+@media (max-width: 1100px) { h1 { font-size: 42px; } }
+@media (max-width: 730px) {
+  .codex-header { flex-wrap: wrap; }
+  main.shell { padding: 28px 20px 36px; }
+  h1 { font-size: 38px; }
+  .intro { font-size: 15px; }
+  .profile-grid { grid-template-columns: minmax(0,1fr); gap: 26px; }
+  .related-look-grid { grid-template-columns: minmax(0,1fr); gap: 36px; }
+}
+@media (max-width: 700px) { .brand-link { font-size: 10px; } }

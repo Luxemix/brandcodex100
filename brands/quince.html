@@ -1,201 +1,77 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#1A1A2E">
-<title>Quince — Brand Codex 100</title>
-<meta name="description" content="Quince: Quiet luxury at a price point that doesn&#x27;t require explaining to your accountant. Clean Girl · Budget. Part of The Aesthetic Index by Brand Codex 100.">
-<link rel="canonical" href="https://brandcodex100.com/brands/quince.html">
-<meta property="og:title" content="Quince — Brand Codex 100">
-<meta property="og:description" content="Quiet luxury at a price point that doesn&#x27;t require explaining to your accountant.">
-<meta property="og:type" content="article">
-<meta property="og:url" content="https://brandcodex100.com/brands/quince.html">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect rx='20' width='100' height='100' fill='%231A1A2E'/><text x='50' y='62' font-size='48' font-family='serif' font-weight='bold' fill='%23C9A96E' text-anchor='middle'>BC</text></svg>">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600&display=swap">
-<!-- GA4: consent-gated deferred loader inserted at the end of the page body — same pattern as the homepage -->
-<style>
-  :root {
-    --bg:#FAF9F6; --card-bg:#FFFFFF; --text:#1A1A2E; --text-muted:#6B6B7B;
-    --accent:#C9A96E; --accent-light:#E8DCC8; --border:#EDE9E1; --tag-bg:#F3F0EA;
-    --shadow:0 2px 16px rgba(26,26,46,.06); --shadow-hover:0 12px 40px rgba(26,26,46,.14);
-    --radius:16px; --radius-sm:10px;
-  }
-  *{margin:0;padding:0;box-sizing:border-box}
-  body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased}
-  a{color:inherit}
-  .site-header{background:linear-gradient(135deg,#1A1A2E 0%,#2D2D4A 50%,#1A1A2E 100%);color:#fff;padding:18px 0}
-  .header-inner{max-width:1100px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between}
-  .logo{font-family:'Playfair Display',serif;font-weight:600;font-size:1.25rem;text-decoration:none;color:#fff}
-  .logo span{color:var(--accent)}
-  .header-nav a{color:#cfcfe0;text-decoration:none;font-size:.85rem;margin-left:20px}
-  .header-nav a:hover{color:var(--accent)}
-  main{max-width:760px;margin:0 auto;padding:48px 24px 32px}
-  .crumb{font-size:.8rem;color:var(--text-muted);margin-bottom:28px}
-  .crumb a{color:var(--text-muted);text-decoration:none}
-  .crumb a:hover{color:var(--accent)}
-  .brand-hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.2rem,6vw,3.2rem);line-height:1.1;margin-bottom:14px}
-  .vibe{font-size:1.15rem;color:var(--text);font-weight:500;margin-bottom:22px;max-width:56ch}
-  .meta-row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:34px}
-  .tag{background:var(--tag-bg);border:1px solid var(--border);border-radius:999px;padding:5px 14px;font-size:.78rem;font-weight:600;letter-spacing:.02em}
-  .tag.tier{color:#fff;border:none;background:#3A7D44}
-  .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;margin-bottom:36px}
-  .fact{background:var(--card-bg);padding:16px 18px}
-  .fact .k{font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted);margin-bottom:2px}
-  .fact .v{font-size:.95rem;font-weight:600}
-  .why{background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:28px 30px;margin-bottom:36px}
-  .why h2{font-family:'Playfair Display',serif;font-size:1.3rem;margin-bottom:10px}
-  .why p{color:var(--text);max-width:60ch}
-  .shop-btn{display:inline-block;background:var(--text);color:#fff;text-decoration:none;font-weight:600;font-size:.95rem;padding:14px 34px;border-radius:999px;transition:background .2s}
-  .shop-btn:hover{background:var(--accent);color:var(--text)}
-  .shop-note{font-size:.75rem;color:var(--text-muted);margin-top:10px}
-  .pieces{margin:0 0 36px}
-  .pieces h2{font-family:'Playfair Display',serif;font-size:1.4rem;margin-bottom:6px}
-  .pieces .sub{color:var(--text-muted);font-size:.9rem;margin-bottom:18px}
-  .piece-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
-  .piece{background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius-sm);padding:18px 20px;box-shadow:var(--shadow)}
-  .piece .top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:6px}
-  .piece .pn{font-weight:700;font-size:.95rem}
-  .piece .pp{font-size:.8rem;font-weight:600;color:var(--accent);white-space:nowrap}
-  .piece .pd{font-size:.83rem;color:var(--text-muted);line-height:1.5}
-  .piece-note{font-size:.72rem;color:var(--text-muted);margin-top:12px}
-  .adjacent{margin:52px 0 8px}
-  .adjacent h2{font-family:'Playfair Display',serif;font-size:1.4rem;margin-bottom:6px}
-  .adjacent .sub{color:var(--text-muted);font-size:.9rem;margin-bottom:20px}
-  .adj-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
-  .adj-card{background:var(--card-bg);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:var(--radius-sm);padding:18px 20px;text-decoration:none;box-shadow:var(--shadow);transition:box-shadow .2s,transform .2s}
-  .adj-card:hover{box-shadow:var(--shadow-hover);transform:translateY(-2px)}
-  .adj-card .n{font-weight:700;margin-bottom:3px}
-  .adj-card .a{font-size:.78rem;color:var(--text-muted)}
-  .signup{background:linear-gradient(135deg,#1A1A2E 0%,#2D2D4A 100%);border-radius:var(--radius);color:#fff;padding:36px 32px;margin:56px 0 8px;text-align:center}
-  .signup h2{font-family:'Playfair Display',serif;font-size:1.5rem;margin-bottom:8px}
-  .signup p{color:#cfcfe0;font-size:.92rem;max-width:44ch;margin:0 auto 18px}
-  .signup .kit-slot{max-width:420px;margin:0 auto}
-  footer{border-top:1px solid var(--border);margin-top:56px;padding:26px 24px;text-align:center;font-size:.78rem;color:var(--text-muted)}
-  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
-  /* COOKIE BANNER (same pattern as homepage) */
-  .cookie-banner{position:fixed;bottom:0;left:0;right:0;background:var(--text);color:rgba(255,255,255,.8);padding:16px 24px;display:flex;align-items:center;justify-content:center;gap:20px;font-size:.82rem;z-index:9999;box-shadow:0 -4px 20px rgba(0,0,0,.15);transition:transform .4s ease}
-  .cookie-banner.hidden{transform:translateY(100%);pointer-events:none}
-  .cookie-banner a{color:var(--accent);text-decoration:underline}
-  .cookie-btn{padding:8px 22px;border:none;border-radius:6px;font-size:.8rem;font-weight:600;cursor:pointer;transition:all .2s}
-  .cookie-btn.accept{background:var(--accent);color:var(--text)}
-  .cookie-btn.accept:hover{background:#b8983f}
-  .cookie-btn.decline{background:rgba(255,255,255,.12);color:#fff}
-  .cookie-btn.decline:hover{background:rgba(255,255,255,.2)}
-  @media (max-width:640px){.cookie-banner{flex-direction:column;gap:12px;text-align:center;padding:12px 14px;font-size:.78rem}}
-  @media (hover:none) and (pointer:coarse){.cookie-btn{min-height:40px}}
-</style>
-<link rel="stylesheet" href="/site-shell.css?v=20261031-navigation">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Quince · Brand Codex</title>
+  <meta name="description" content="Quince centers everyday knitwear, silk separates and simple tailoring. Relaxed sweaters, straight trousers and fluid skirts keep decoration restrained, with interest coming from material and drape. Sizing: standard, with dedicated petite and plus selections; availability varies by style. Where to buy: own site.">
+  <link rel="canonical" href="https://brandcodex100.com/brands/quince/">
+  <meta property="og:title" content="Quince · Brand Codex">
+  <meta property="og:description" content="Quince centers everyday knitwear, silk separates and simple tailoring. Relaxed sweaters, straight trousers and fluid skirts keep decoration restrained, with interest coming from material and drape. Sizing: standard, with dedicated petite and plus selections; availability varies by style. Where to buy: own site.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://brandcodex100.com/brands/quince/">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect rx='20' width='100' height='100' fill='%231A1A2E'/><text x='50' y='62' font-size='48' font-family='serif' font-weight='bold' fill='%23C9A96E' text-anchor='middle'>BC</text></svg>">
+  <link rel="stylesheet" href="/directory.css">
+  <link rel="stylesheet" href="/site-shell.css?v=20261031-navigation">
+  <link rel="stylesheet" href="/brands/profile.css?v=20261201">
 </head>
-<body>
-<header class="codex-header"><a class="codex-wordmark" href="/" aria-label="Brand Codex home">Brand Codex<span>The Aesthetic Index</span></a><nav aria-label="Main navigation"><a href="/#directory" aria-current="page">Browse Brands</a><a href="/#outfit-picks">Outfit Picks</a></nav></header>
-<main>
-  <nav class="crumb"><a href="/#directory">Browse Brands</a> / Quince</nav>
-  <section class="brand-hero">
+<body data-brand-id="quince">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="codex-header">
+    <a class="codex-wordmark" href="/" aria-label="Brand Codex home">Brand Codex<span>The Aesthetic Index</span></a>
+    <nav aria-label="Main navigation"><a href="/#directory">Browse Brands</a><a href="/#outfit-picks">Outfit Picks</a></nav>
+  </header>
+  <main id="main" class="shell">
+    <a id="profile-back" class="back" href="/#directory">← Back to Browse Brands</a>
+    <p class="eyebrow">Brand profile</p>
     <h1>Quince</h1>
-    <p class="vibe">Quiet luxury at a price point that doesn&#x27;t require explaining to your accountant.</p>
-    <div class="meta-row">
-      <span class="tag tier">Budget</span>
-      <span class="tag">Clean Girl</span>
+    <p class="intro">Quince centers everyday knitwear, silk separates and simple tailoring. Relaxed sweaters, straight trousers and fluid skirts keep decoration restrained, with interest coming from material and drape. Sizing: standard, with dedicated petite and plus selections; availability varies by style. Where to buy: own site.</p>
+    <div class="profile-grid">
+      <div class="profile-media"><div class="media no-photo"><span>Quince</span><small>Photo to come</small></div></div>
+      <div class="profile-copy">
+        <p>Price range · $</p>
+        <h2>Aesthetics</h2><p><span class="tag">Clean Girl</span><span class="tag">Quiet Luxury</span></p>
+        <h2>Occasions</h2><p><span class="tag">Everyday errands</span><span class="tag">Work &amp; study</span><span class="tag">Travel days</span></p>
+        
+        <a class="button" id="visit-brand" href="https://www.quince.com/" target="_blank" rel="noopener noreferrer">Visit Quince ↗</a>
+        <details class="profile-details">
+          <summary>More about Quince</summary>
+          <p>Founded Not recorded · Location not recorded</p><h3>Product strengths</h3><p><span class="tag">Knitwear</span><span class="tag">Basics</span><span class="tag">Skirts</span><span class="tag">Tailoring</span></p><h3>Silhouette &amp; proportion</h3><p><span class="tag">Relaxed</span><span class="tag">Straight</span></p><h3>Structure &amp; movement</h3><p><span class="tag">Fluid</span><span class="tag">Softly tailored</span></p><h3>Surface &amp; detail</h3><p><span class="tag">Textured</span><span class="tag">Lustrous</span></p><h3>Color &amp; pattern</h3><p><span class="tag">Neutral-led</span><span class="tag">Tonal</span></p><h3>How this price tier was checked</h3><p>$ · $80 sample median. Checked 2026-11-16. This describes a five-style sample, not every item or today’s stock.</p><ul><li><a href="https://www.quince.com/shop/women" target="_blank" rel="noopener noreferrer">Organic cotton boyfriend crew</a> · $39.9<p>Regular full-price USD listing checked 2026-11-16; promotional prices excluded. Availability may change.</p></li><li><a href="https://www.quince.com/shop/women" target="_blank" rel="noopener noreferrer">Mongolian cashmere crew</a> · $55<p>Regular full-price USD listing checked 2026-11-16; promotional prices excluded. Availability may change.</p></li><li><a href="https://www.quince.com/shop/women" target="_blank" rel="noopener noreferrer">Washable silk maxi skirt</a> · $80<p>Regular full-price USD listing checked 2026-11-16; promotional prices excluded. Availability may change.</p></li><li><a href="https://www.quince.com/shop/women" target="_blank" rel="noopener noreferrer">Italian wool oversized blazer</a> · $100<p>Regular full-price USD listing checked 2026-11-16; promotional prices excluded. Availability may change.</p></li><li><a href="https://www.quince.com/shop/women" target="_blank" rel="noopener noreferrer">Responsible down long puffer</a> · $200<p>Regular full-price USD listing checked 2026-11-16; promotional prices excluded. Availability may change.</p></li></ul>
+        </details>
+      </div>
     </div>
-  </section>
-  <section class="facts">
-    <div class="fact"><div class="k">Founded</div><div class="v">2018</div></div>
-    <div class="fact"><div class="k">From</div><div class="v">San Francisco</div></div>
-    <div class="fact"><div class="k">Price tier</div><div class="v">Budget</div></div>
-  </section>
-  <section class="why">
-    <h2>Why it&rsquo;s in the Codex</h2>
-    <p>Quince cut the middleman and kept the Mongolian cashmere, washable silk, and Italian leather. It&#x27;s the entry point to the investment-piece mindset — the brand that lets you test-drive the aesthetic before you commit to the Toteme version.</p>
-  </section>
-  <section class="pieces">
-    <h2>Signature pieces</h2>
-    <p class="sub">Where to start with Quince.</p>
-    <div class="piece-grid">
-      <div class="piece"><div class="top"><span class="pn">Mongolian cashmere crewneck</span><span class="pp">~$60</span></div><p class="pd">The internet&#x27;s favorite proof that cashmere doesn&#x27;t need a markup.</p></div>
-      <div class="piece"><div class="top"><span class="pn">Washable silk skirt</span><span class="pp">~$70</span></div><p class="pd">Real silk you can throw in the machine.</p></div>
-      <div class="piece"><div class="top"><span class="pn">Italian leather tote</span><span class="pp">~$130</span></div><p class="pd">The everyday bag that looks three times its price.</p></div>
-    </div>
-    <p class="piece-note">Prices approximate and subject to change — check the brand site for current pricing.</p>
-  </section>
-  <a class="shop-btn" href="https://www.onequince.com" target="_blank" rel="noopener">Shop Quince &rarr;</a>
-  <p class="shop-note">Direct link. Some links on Brand Codex 100 may become affiliate links; our picks are editorial first.</p>
-  <section class="adjacent">
-    <h2>If you love Quince</h2>
-    <p class="sub">Where to go next in the Index.</p>
-    <div class="adj-grid">
-      <a class="adj-card" href="/brands/vince.html"><div class="n">Vince</div><div class="a">Quiet Luxury · Mid-range</div></a>
-      <a class="adj-card" href="/brands/reformation.html"><div class="n">Reformation</div><div class="a">Clean Girl · Mid-range</div></a>
-      <a class="adj-card" href="/brands/madewell.html"><div class="n">Madewell</div><div class="a">Coastal / Boho · Budget</div></a>
-    </div>
-  </section>
-
-</main>
-<footer class="codex-footer" id="site-info"><div class="codex-footer-top"><div class="codex-footer-brand"><a class="codex-wordmark" href="/">Brand Codex</a><p>Dress for the life you’re living.<br>An independent editorial directory. Not affiliated with listed brands.</p></div><section class="codex-signup" id="signup" aria-labelledby="signup-title"><h2 id="signup-title">Sign up for future updates</h2><div class="kit-slot">
+    
+    <section class="related-looks" id="related-looks" aria-labelledby="related-title">
+      <p class="eyebrow">Outfit ideas from LuxeMix</p>
+      <h2 id="related-title">Looks featuring Quince</h2>
+      <p>Complete looks, styling notes and the pieces behind them.</p>
+      <div class="related-look-grid"><article class="related-look-card" id="related-LM-W20261119-01"><a class="brand-link lookbook-outfit-link" data-look-id="LM-W20261119-01" data-look-name="Charcoal knit, burgundy loafers" href="https://www.luxemix.com/lookbook/?from=brand-codex-quince#/look/LM-W20261119-01?from=%2Flooks%3Fcollection%3Dworkwear-edit" aria-label="View Charcoal knit, burgundy loafers on LuxeMix"><img src="https://www.luxemix.com/lookbook/assets/workwear-20261119/look-01.png" alt="A roomy charcoal funnel-neck knit over a white shirt, straight dark denim, burgundy loafers, and a small olive bag." width="941" height="1672" loading="lazy" decoding="async"></a><h3>Charcoal knit, burgundy loafers</h3><p class="look-occasion">Wear it for · Coffee with a Future Collaborator</p><div class="qualifying-piece"><p>From Quince:</p><ul><li>Quince · 100% Organic Cotton Poplin Long Sleeve Shirt <span>· Similar shopping option</span></li></ul></div><a class="brand-link lookbook-outfit-link" data-look-id="LM-W20261119-01" data-look-name="Charcoal knit, burgundy loafers" href="https://www.luxemix.com/lookbook/?from=brand-codex-quince#/look/LM-W20261119-01?from=%2Flooks%3Fcollection%3Dworkwear-edit">View look on LuxeMix →</a></article>
+<article class="related-look-card" id="related-LM-W20261119-02"><a class="brand-link lookbook-outfit-link" data-look-id="LM-W20261119-02" data-look-name="Navy workwear, fluid trousers" href="https://www.luxemix.com/lookbook/?from=brand-codex-quince#/look/LM-W20261119-02?from=%2Flooks%3Fcollection%3Dworkwear-edit" aria-label="View Navy workwear, fluid trousers on LuxeMix"><img src="https://www.luxemix.com/lookbook/assets/workwear-20261119/look-02.png" alt="A short navy chore jacket, ivory ribbed tee, fluid taupe trousers, and silver sneakers." width="941" height="1672" loading="lazy" decoding="async"></a><h3>Navy workwear, fluid trousers</h3><p class="look-occasion">Wear it for · Client Lunch, Corner Table</p><div class="qualifying-piece"><p>From Quince:</p><ul><li>Quince · Cleo Oval European Leather Belt <span>· Similar shopping option</span></li><li>Quince · Italian Leather &amp; Suede Low Profile Sneaker <span>· Similar shopping option</span></li></ul></div><a class="brand-link lookbook-outfit-link" data-look-id="LM-W20261119-02" data-look-name="Navy workwear, fluid trousers" href="https://www.luxemix.com/lookbook/?from=brand-codex-quince#/look/LM-W20261119-02?from=%2Flooks%3Fcollection%3Dworkwear-edit">View look on LuxeMix →</a></article>
+<article class="related-look-card" id="related-LM-W20261119-03"><a class="brand-link lookbook-outfit-link" data-look-id="LM-W20261119-03" data-look-name="Espresso polo, satin skirt" href="https://www.luxemix.com/lookbook/?from=brand-codex-quince#/look/LM-W20261119-03?from=%2Flooks%3Fcollection%3Dworkwear-edit" aria-label="View Espresso polo, satin skirt on LuxeMix"><img src="https://www.luxemix.com/lookbook/assets/workwear-20261119/look-03.png" alt="An open-collar espresso knit, ivory satin skirt, ankle boots, and a small sporty bag." width="941" height="1672" loading="lazy" decoding="async"></a><h3>Espresso polo, satin skirt</h3><p class="look-occasion">Wear it for · The Leadership Roundtable</p><div class="qualifying-piece"><p>From Quince:</p><ul><li>Quince · 100% Washable Silk Skirt <span>· Similar shopping option</span></li></ul></div><a class="brand-link lookbook-outfit-link" data-look-id="LM-W20261119-03" data-look-name="Espresso polo, satin skirt" href="https://www.luxemix.com/lookbook/?from=brand-codex-quince#/look/LM-W20261119-03?from=%2Flooks%3Fcollection%3Dworkwear-edit">View look on LuxeMix →</a></article>
+<article class="related-look-card" id="related-LM-W20261119-04"><a class="brand-link lookbook-outfit-link" data-look-id="LM-W20261119-04" data-look-name="Waistcoat, white tee, trainers" href="https://www.luxemix.com/lookbook/?from=brand-codex-quince#/look/LM-W20261119-04?from=%2Flooks%3Fcollection%3Dworkwear-edit" aria-label="View Waistcoat, white tee, trainers on LuxeMix"><img src="https://www.luxemix.com/lookbook/assets/workwear-20261119/look-04.png" alt="A black waistcoat layered over a white tee, wide gray trousers, and clean white trainers." width="941" height="1672" loading="lazy" decoding="async"></a><h3>Waistcoat, white tee, trainers</h3><p class="look-occasion">Wear it for · Industry Mixer, After Six</p><div class="qualifying-piece"><p>From Quince:</p><ul><li>Quince · Organic Cotton Long Sleeve Swing Tee <span>· Similar shopping option</span></li></ul></div><a class="brand-link lookbook-outfit-link" data-look-id="LM-W20261119-04" data-look-name="Waistcoat, white tee, trainers" href="https://www.luxemix.com/lookbook/?from=brand-codex-quince#/look/LM-W20261119-04?from=%2Flooks%3Fcollection%3Dworkwear-edit">View look on LuxeMix →</a></article>
+<article class="related-look-card" id="related-LM-W20261119-05"><a class="brand-link lookbook-outfit-link" data-look-id="LM-W20261119-05" data-look-name="Oatmeal hoodie, black satin" href="https://www.luxemix.com/lookbook/?from=brand-codex-quince#/look/LM-W20261119-05?from=%2Flooks%3Fcollection%3Dworkwear-edit" aria-label="View Oatmeal hoodie, black satin on LuxeMix"><img src="https://www.luxemix.com/lookbook/assets/workwear-20261119/look-05-valley-chalk-v3.png" alt="An oversized oatmeal hoodie over a black satin midi skirt, with Chalk ribbon-tie Mary Jane flats and a blue bag." width="941" height="1672" loading="lazy" decoding="async"></a><h3>Oatmeal hoodie, black satin</h3><p class="look-occasion">Wear it for · Studio Day, Fresh Brief</p><div class="qualifying-piece"><p>From Quince:</p><ul><li>Quince · 100% Washable Silk Maxi Skirt <span>· Similar shopping option</span></li></ul></div><a class="brand-link lookbook-outfit-link" data-look-id="LM-W20261119-05" data-look-name="Oatmeal hoodie, black satin" href="https://www.luxemix.com/lookbook/?from=brand-codex-quince#/look/LM-W20261119-05?from=%2Flooks%3Fcollection%3Dworkwear-edit">View look on LuxeMix →</a></article>
+<article class="related-look-card" id="related-LM-W20261119-09"><a class="brand-link lookbook-outfit-link" data-look-id="LM-W20261119-09" data-look-name="Butter knit, olive corduroy" href="https://www.luxemix.com/lookbook/?from=brand-codex-quince#/look/LM-W20261119-09?from=%2Flooks%3Fcollection%3Dworkwear-edit" aria-label="View Butter knit, olive corduroy on LuxeMix"><img src="https://www.luxemix.com/lookbook/assets/workwear-20261119/look-09.png" alt="A butter-yellow cardigan, olive corduroy trousers, and burgundy trainers." width="941" height="1672" loading="lazy" decoding="async"></a><h3>Butter knit, olive corduroy</h3><p class="look-occasion">Wear it for · The Friday Strategy Session</p><div class="qualifying-piece"><p>From Quince:</p><ul><li>Quince · Mercer Mini Shoulder Bag <span>· Similar shopping option</span></li></ul></div><a class="brand-link lookbook-outfit-link" data-look-id="LM-W20261119-09" data-look-name="Butter knit, olive corduroy" href="https://www.luxemix.com/lookbook/?from=brand-codex-quince#/look/LM-W20261119-09?from=%2Flooks%3Fcollection%3Dworkwear-edit">View look on LuxeMix →</a></article>
+<article class="related-look-card" id="related-LM-W20261119-10"><a class="brand-link lookbook-outfit-link" data-look-id="LM-W20261119-10" data-look-name="Forest velvet, blue shirt, red flats" href="https://www.luxemix.com/lookbook/?from=brand-codex-quince#/look/LM-W20261119-10?from=%2Flooks%3Fcollection%3Dworkwear-edit" aria-label="View Forest velvet, blue shirt, red flats on LuxeMix"><img src="https://www.luxemix.com/lookbook/assets/workwear-20261119/look-10.png" alt="A forest-green velvet slip dress loosened up with a blue Oxford shirt and red flats." width="941" height="1672" loading="lazy" decoding="async"></a><h3>Forest velvet, blue shirt, red flats</h3><p class="look-occasion">Wear it for · The Conference Dinner</p><div class="qualifying-piece"><p>From Quince:</p><ul><li>Quince · Organic Cotton Relaxed Oxford Shirt <span>· Similar shopping option</span></li></ul></div><a class="brand-link lookbook-outfit-link" data-look-id="LM-W20261119-10" data-look-name="Forest velvet, blue shirt, red flats" href="https://www.luxemix.com/lookbook/?from=brand-codex-quince#/look/LM-W20261119-10?from=%2Flooks%3Fcollection%3Dworkwear-edit">View look on LuxeMix →</a></article>
+<article class="related-look-card" id="related-camel-jacket-baggy-jeans"><a class="brand-link lookbook-outfit-link" data-look-id="camel-jacket-baggy-jeans" data-look-name="Camel jacket + baggy jeans" href="https://www.luxemix.com/lookbook/?from=brand-codex-quince#/look/camel-jacket-baggy-jeans?from=%2Flooks" aria-label="View Camel jacket + baggy jeans on LuxeMix"><img src="https://www.luxemix.com/lookbook/assets/camel-v10/camel-jacket-v10.png" alt="Full-body outfit with an open cropped camel jacket, white tee, light-wash baggy jeans, white tennis sneakers and a pink phone. Highlighted hair down; no sunglasses or handbag." width="941" height="1672" loading="lazy" decoding="async"></a><h3>Camel jacket + baggy jeans</h3><p class="look-occasion">Wear it for · Everyday errands · Casual meetups</p><div class="qualifying-piece"><p>From Quince:</p><ul><li>Quince 100% Organic Cotton Slub Crewneck Tee <span>· Similar shopping option</span></li></ul></div><a class="brand-link lookbook-outfit-link" data-look-id="camel-jacket-baggy-jeans" data-look-name="Camel jacket + baggy jeans" href="https://www.luxemix.com/lookbook/?from=brand-codex-quince#/look/camel-jacket-baggy-jeans?from=%2Flooks">View look on LuxeMix →</a></article>
+<article class="related-look-card" id="related-black-tank-tied-shirt"><a class="brand-link lookbook-outfit-link" data-look-id="black-tank-tied-shirt" data-look-name="Black tank + tied shirt" href="https://www.luxemix.com/lookbook/?from=brand-codex-quince#/look/black-tank-tied-shirt?from=%2Flooks" aria-label="View Black tank + tied shirt on LuxeMix"><img src="https://www.luxemix.com/lookbook/assets/ootd-batch-01/look-1.png" alt="A black sleeveless tank and black straight-leg sweatpants, with a navy plaid shirt tied at the waist and snake-print flat sandals." width="941" height="1672" loading="lazy" decoding="async"></a><h3>Black tank + tied shirt</h3><p class="look-occasion">Wear it for · Casual meetups</p><div class="qualifying-piece"><p>From Quince:</p><ul><li>Quince Cotton Modal Muscle Tank <span>· Similar shopping option</span></li></ul></div><a class="brand-link lookbook-outfit-link" data-look-id="black-tank-tied-shirt" data-look-name="Black tank + tied shirt" href="https://www.luxemix.com/lookbook/?from=brand-codex-quince#/look/black-tank-tied-shirt?from=%2Flooks">View look on LuxeMix →</a></article></div>
+      
+    </section>
+    
+  </main>
+  <footer class="codex-footer" id="site-info"><div class="codex-footer-top"><div class="codex-footer-brand"><a class="codex-wordmark" href="/">Brand Codex</a><p>Dress for the life you’re living.<br>An independent editorial directory. Not affiliated with listed brands.</p></div><section class="codex-signup" id="signup" aria-labelledby="signup-title"><h2 id="signup-title">Sign up for future updates</h2><div class="kit-slot">
       <!-- Kit form: "Brand Codex 100" (uid 7ab3aede58). Managed in Kit — never hand-edit or rebuild. -->
       <script async data-uid="7ab3aede58" src="https://luxemix.kit.com/7ab3aede58/index.js"></script>
-    </div></section></div><div class="codex-footer-bottom"><div class="footer-links"><a href="/#site-info">Privacy, terms &amp; cookies</a><a href="mailto:hello@brandcodex100.com">Contact</a></div></div></footer>
-<div class="cookie-banner" id="cookieBanner">
-  <span>We use cookies for analytics. <a href="/">Learn more</a></span>
-  <div>
-    <button class="cookie-btn decline" onclick="declineCookies()">Decline</button>
-    <button class="cookie-btn accept" onclick="acceptCookies()">Accept</button>
-  </div>
-</div>
-<script>
-// ===== COOKIE CONSENT (choice shared with homepage via bc100_cookies) =====
-(function() {
-  try {
-    if (localStorage.getItem('bc100_cookies') !== null) {
-      document.getElementById('cookieBanner').classList.add('hidden');
-      if (localStorage.getItem('bc100_cookies') === 'declined') {
-        window['ga-disable-G-M84DX16EL1'] = true;
-      }
-    }
-  } catch(e) {}
-})();
-// ===== DEFERRED GA4 (same loader as homepage; respects decline) =====
-(function() {
-  let loaded = false;
-  function loadGA() {
-    if (loaded) return;
-    loaded = true;
-    try {
-      if (localStorage.getItem('bc100_cookies') === 'declined') {
-        window['ga-disable-G-M84DX16EL1'] = true;
-      }
-    } catch(e) {}
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){ dataLayer.push(arguments); }
-    window.gtag = gtag;
-    gtag('js', new Date());
-    gtag('config', 'G-M84DX16EL1', { anonymize_ip: true });
-    const s = document.createElement('script');
-    s.async = true;
-    s.src = 'https://www.googletagmanager.com/gtag/js?id=G-M84DX16EL1';
-    document.head.appendChild(s);
-  }
-  const trigger = () => loadGA();
-  ['pointerdown','keydown','scroll','touchstart'].forEach(evt => {
-    window.addEventListener(evt, trigger, { once: true, passive: true });
-  });
-  if ('requestIdleCallback' in window) {
-    requestIdleCallback(loadGA, { timeout: 4000 });
-  } else {
-    setTimeout(loadGA, 2500);
-  }
-})();
-function acceptCookies() {
-  try { localStorage.setItem('bc100_cookies', 'accepted'); } catch(e) {}
-  document.getElementById('cookieBanner').classList.add('hidden');
-}
-function declineCookies() {
-  try { localStorage.setItem('bc100_cookies', 'declined'); } catch(e) {}
-  window['ga-disable-G-M84DX16EL1'] = true;
-  document.getElementById('cookieBanner').classList.add('hidden');
-}
-</script>
+  </div></section></div><div class="codex-footer-bottom"><div class="footer-links"><button data-legal="privacy">Privacy</button><button data-legal="terms">Terms</button><button data-legal="cookies">Cookies</button><button id="cookie-preferences">Cookie preferences</button><a href="mailto:hello@brandcodex100.com">Contact</a></div></div></footer>
+  
+<div class="cookie-banner" id="cookieBanner" role="region" aria-label="Cookie preferences"><span>We use cookies for analytics. <button data-legal="cookies">Learn more</button></span><div><button id="cookie-decline">Decline</button><button id="cookie-accept">Accept</button></div></div>
+<dialog id="legal-dialog" aria-label="Site policy"><button id="legal-close" aria-label="Close policy">Close ×</button><div id="legalContent"></div></dialog>
+
+  <script src="/analytics.js?v=20261130-tibi"></script>
+  <script src="/site-policies.js"></script>
+  <script src="/catalog.js"></script>
+  <script src="/brands/profile.js?v=20261201"></script>
+  
 </body>
 </html>
