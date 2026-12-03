@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "lookSource": "published-lookbook",
+  "minimumLinkedItems": 1,
+  "requireExistingCatalogBrand": true,
+  "matchBy": "product-brand",
+  "matchRetailer": false,
+  "allowedLinkProtocols": [
+    "https:"
+  ],
+  "excludedLookStatuses": [
+    "draft",
+    "private",
+    "hold",
+    "unreviewed",
+    "revise"
+  ],
+  "excludedItemAvailability": [
+    "unavailable",
+    "color-mismatch",
+    "reference"
+  ],
+  "itemLabels": {
+    "original": "Original item",
+    "similar": "Similar shopping option",
+    "womens_counterpart": "Women's counterpart",
+    "brand_reference": "Brand credit · no product listing",
+    "unverified": "Product reference · availability unconfirmed"
+  },
+  "brandAliases": {
+    "Uniqlo U": "Uniqlo"
+  },
+  "itemBrandCorrections": [
+    {
+      "lookId": "grey-half-zip-white-pants",
+      "itemName": "EAVES Leny Parachute Pant",
+      "brand": "EAVES"
+    },
+    {
+      "lookId": "cream-coat-burgundy-track-pants",
+      "itemName": "ba&sh Kate Wool Blend Drawstring Coat",
+      "brand": "Ba&sh"
+    },
+    {
+      "lookId": "cream-coat-burgundy-track-pants",
+      "itemName": "Nike Court Legacy Lift",
+      "brand": "Nike"
+    },
+    {
+      "lookId": "blue-cardigan-white-dress",
+      "itemName": "Cardigan — Vince",
+      "brand": "Vince"
+    },
+    {
+      "lookId": "blue-cardigan-white-dress",
+      "itemName": "Dress — Rue Sophie",
+      "brand": "Rue Sophie"
+    }
+  ],
+  "oneCardPerLookPerBrand": true,
+  "showMatchedItems": true,
+  "emptySectionBehavior": "omit"
+}
