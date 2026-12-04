@@ -58,7 +58,7 @@
         document.getElementById('related-title')?.textContent.trim() || '';
       track('cross_site_click', {
         link_url: link.href,
-        link_type: 'lookbook_context',
+        link_type: link.dataset.linkType || 'lookbook_context',
         ...(id ? {look_id: id, look_name: name} : {})
       });
     });

@@ -19,7 +19,7 @@ let cardObserver;
 const viewedBrands = new Set();
 const track = (name, values) => window.bcTrack?.(name, values);
 const brandEvent = brand => ({brand: brand.name, aesthetic: brand.worlds.join(' | '), price_tier: brand.priceVerified ? brand.priceTier.length : 'under_review'});
-const controls = {q:'search', when:'occasion-filter', product:'product-filter', price:'price-filter', silhouette:'silhouette-filter', structure:'structure-filter', surface:'surface-filter', color:'color-filter'};
+const controls = {q:'search', world:'aesthetic-filter', when:'occasion-filter', product:'product-filter', price:'price-filter', silhouette:'silhouette-filter', structure:'structure-filter', surface:'surface-filter', color:'color-filter'};
 const colors = {'Quiet Luxury':['#e5ded2','#594d3f'],'Clean Girl':['#e8e8df','#4b5045'],'Parisian Chic':['#eaded7','#674d43'],'Romantic Feminine':['#efdee1','#855565'],'Eclectic Maximalist':['#e0dfb9','#5b602e'],'Athletic Luxe':['#dce5de','#365b4c'],'Going Out':['#dcd8e6','#594969'],'Cool Girl Streetwear':['#dfe4e7','#40545e'],'Dark Romance':['#ded3d8','#694754'],'Coastal / Boho':['#e6e0cf','#68563f']};
 function tags(values) { return values.map(value => `<span class="tag">${esc(value)}</span>`).join(''); }
 function safeLink(url) { try { return ['http:', 'https:'].includes(new URL(url).protocol) ? esc(url) : '#'; } catch { return '#'; } }
@@ -34,24 +34,38 @@ function syncUrl() {
   try { history.replaceState(null, '', location.pathname + (query ? '?' + query : '') + location.hash); } catch {}
 }
 function renderWorlds() {
-  $('#worlds').innerHTML = ['', ...catalog.worlds].map(world => {
+  $('#aesthetic-filter').innerHTML = ['', ...catalog.worlds].map(world => {
     const count = world ? catalog.brands.filter(b => b.worlds.includes(world)).length : catalog.brands.length;
-    return `<button class="world-button ${filters.world === world ? 'active' : ''}" type="button" data-world="${esc(world)}" aria-pressed="${filters.world === world}">${esc(world || 'All worlds')} <small>${count}</small></button>`;
+    return `<option value="${esc(world)}"${filters.world === world ? ' selected' : ''}>${esc(world || 'All aesthetics')} · ${count}</option>`;
+  }).join('');
+}
+function profileHref(id) {
+  return '/brands/' + encodeURIComponent(id) + '/?from=' + encodeURIComponent(location.pathname + location.search + location.hash);
+}
+function renderFeatured() {
+  $('#featured-brands').hidden = Object.values(filters).some(Boolean);
+  $('#featured-grid').innerHTML = (window.FeaturedBrandLooks || []).map(item => {
+    const brand = catalog.brands.find(value => value.id === item.id);
+    if (!brand) return '';
+    const link = `href="${esc(profileHref(brand.id))}" data-brand="${esc(brand.id)}" data-featured="true"`;
+    return `<article class="featured-card"><a class="featured-image" ${link} aria-label="View ${esc(brand.name)} brand profile"><img src="${esc(item.image)}" alt="${esc(item.alt)}" width="480" height="720" loading="lazy"></a><div class="featured-body"><p class="featured-credit">Outfit image from LuxeMix</p><h3><a ${link}>${esc(brand.name)}</a></h3><p>${item.count} ${item.count === 1 ? 'look featuring' : 'looks featuring'} ${esc(brand.name)} pieces</p><a class="profile-cta" ${link}>View brand profile <span aria-hidden="true">→</span></a></div></article>`;
   }).join('');
 }
 function brandCard(brand) {
   const [cover, ink] = colors[brand.worlds[0]] || ['#e5ded2','#594d3f'];
   return `<article class="brand-card" data-record="${esc(brand.id)}">
-    <div class="brand-cover ${brand.image ? 'has-photo' : ''}" style="--cover:${cover};--cover-ink:${ink}">${brand.image ? `<img class="brand-photo" src="${safeLink(brand.image)}" alt="${esc(brand.imageAlt || `Existing style reference for ${brand.name}; not a brand product photo`)}" width="600" height="500" loading="lazy" decoding="async">` : ''}<span class="cover-label">${esc(brand.worlds.join(' · '))}</span><div class="cover-title"><h3 class="brand-title">${esc(brand.name)}</h3><span class="photo-caption">${brand.image ? (brand.imageKind === 'brand-product' ? 'From the brand' : 'Style reference') : 'Photo to come'}</span></div></div>
+    <a class="brand-cover ${brand.image ? 'has-photo' : ''}" href="${esc(profileHref(brand.id))}" data-brand="${esc(brand.id)}" aria-label="View ${esc(brand.name)} brand profile" style="--cover:${cover};--cover-ink:${ink}">${brand.image ? `<img class="brand-photo" src="${safeLink(brand.image)}" alt="${esc(brand.imageAlt || `Existing style reference for ${brand.name}; not a brand product photo`)}" width="600" height="500" loading="lazy" decoding="async">` : ''}<span class="cover-label">${esc(brand.worlds.join(' · '))}</span><div class="cover-title"><h3 class="brand-title">${esc(brand.name)}</h3><span class="photo-caption">${brand.image ? (brand.imageKind === 'brand-product' ? 'From the brand' : 'Style reference') : 'Photo to come'}</span></div></a>
     <div class="brand-body"><div class="brand-meta"><span>${esc(brand.location || 'Explore the collection')}</span><span class="price-badge ${brand.priceVerified ? '' : 'pending'}">${priceLabel(brand)}</span></div>
     <p class="brand-description">${esc(brand.description)}</p><div class="tags">${tags(brand.tags['Product strengths'].slice(0, 3))}</div>
     ${brand.name === 'Ille de Cocos' ? '<p class="status-note">Current shop availability unconfirmed</p>' : ''}
-    <div class="brand-actions"><button class="text-button" type="button" data-brand="${esc(brand.id)}" aria-label="Explore ${esc(brand.name)}">Explore brand</button><span class="arrow-button" aria-hidden="true">↗</span></div></div></article>`;
+    <div class="brand-actions"><a class="profile-cta" href="${esc(profileHref(brand.id))}" data-brand="${esc(brand.id)}" aria-label="View ${esc(brand.name)} brand profile">View brand profile <span aria-hidden="true">→</span></a></div></div></article>`;
 }
 function renderIndex() {
   cardObserver?.disconnect();
   const results = logic.select(catalog.brands, filters, sort);
+  syncUrl();
   renderWorlds();
+  renderFeatured();
   $('#brand-grid').className = 'brand-grid ' + (view === 'grid' ? '' : view);
   $('#brand-grid').innerHTML = results.map(brandCard).join('');
   document.querySelectorAll('.brand-photo').forEach(img => img.addEventListener('error', () => {
@@ -63,7 +77,6 @@ function renderIndex() {
   $('#empty-state').hidden = results.length !== 0;
   $('#filter-chips').innerHTML = Object.entries(filters).filter(([,value]) => value).map(([key,value]) => `<button type="button" class="filter-chip" data-remove="${key}" aria-label="Remove ${esc(value)} filter">${esc(value)} ×</button>`).join('') + (Object.values(filters).some(Boolean) ? '<button type="button" class="filter-chip clear-chip" data-reset>Clear all</button>' : '');
   document.querySelectorAll('[data-view]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.view === view)));
-  syncUrl();
   if ('IntersectionObserver' in window) {
     cardObserver = new IntersectionObserver(entries => entries.forEach(entry => {
       if (!entry.isIntersecting || viewedBrands.has(entry.target.dataset.record)) return;
@@ -83,7 +96,7 @@ function fillControls() {
   $('#sort').value = sort;
 }
 function updateControls() { Object.entries(controls).forEach(([key,id]) => { document.getElementById(id).value = filters[key] || ''; }); }
-function showBrand(id) {
+function showBrand(id, navigate = true) {
   const brand = catalog.brands.find(item => item.id === id);
   if (!brand) return;
   const from = location.pathname + location.search + location.hash;
@@ -92,10 +105,9 @@ function showBrand(id) {
       url: from, query: filters.q, brand: brand.id
     }));
   } catch {}
-  location.assign('/brands/' + encodeURIComponent(brand.id) +
-    '/?from=' + encodeURIComponent(from));
+  if (navigate) location.assign(profileHref(brand.id));
 }
-function filterEvent(key, value) { track('filter_change', {filter_type: key, filter_value: value || 'all', results_count: logic.select(catalog.brands, filters, sort).length}); }
+function filterEvent(key, value) { track('filter_change', {filter_type: key === 'world' ? 'aesthetic' : key, filter_value: value || 'all', results_count: logic.select(catalog.brands, filters, sort).length}); }
 function resetFilters() { filters = logic.readFilters(new URLSearchParams(), catalog); updateControls(); renderIndex(); filterEvent('all', 'reset'); }
 $('#filter-form').addEventListener('submit', event => event.preventDefault());
 Object.entries(controls).forEach(([key,id]) => document.getElementById(id).addEventListener(key === 'q' ? 'input' : 'change', event => {
@@ -111,7 +123,16 @@ document.addEventListener('click', event => {
   if (button.hasAttribute('data-remove')) { const key = button.dataset.remove; filters[key] = ''; updateControls(); renderIndex(); filterEvent(key, 'removed'); }
   if (button.hasAttribute('data-reset')) resetFilters();
   if (button.dataset.view) { view = button.dataset.view; renderIndex(); track('view_change', {view_name: view}); }
-  if (button.dataset.brand) showBrand(button.dataset.brand);
+  if (button.dataset.brand) {
+    const modified = event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button > 0;
+    if (!modified) event.preventDefault();
+    showBrand(button.dataset.brand, !modified);
+    if (button.dataset.featured) {
+      const brand = catalog.brands.find(item => item.id === button.dataset.brand);
+      if (brand) track('featured_brand_click', {...brandEvent(brand), link_type: 'brand_profile'});
+    }
+  }
+  if (button.dataset.featuredStep) $('#featured-grid').scrollBy({left: Number(button.dataset.featuredStep) * $('#featured-grid').clientWidth * .86, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
   if (button.hasAttribute('data-page')) window.scrollTo({top:0, behavior:'instant'});
 });
 fillControls(); renderIndex();

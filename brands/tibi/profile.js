@@ -28,7 +28,7 @@
     track('shop_click', {link_url: event.currentTarget.href, link_type: 'button'});
   });
   document.querySelectorAll('.lookbook-outfit-link').forEach(link => link.addEventListener('click', () => {
-    track('cross_site_click', {link_url: link.href, link_type: 'lookbook_context', look_id: link.dataset.lookId || 'tibi-three-directions', look_name: link.dataset.lookName || 'Tibi, Three Directions'});
+    track('cross_site_click', {link_url: link.href, link_type: 'lookbook_context', look_id: link.dataset.lookId || 'tibi-three-directions', look_name: link.dataset.lookName || 'Tibi Lookbook'});
   }));
   try {
     if (/^(www\.)?luxemix\.com$/.test(new URL(document.referrer).hostname)) {
