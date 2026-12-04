@@ -24,6 +24,7 @@ const colors = {'Quiet Luxury':['#e5ded2','#594d3f'],'Clean Girl':['#e8e8df','#4
 function tags(values) { return values.map(value => `<span class="tag">${esc(value)}</span>`).join(''); }
 function safeLink(url) { try { return ['http:', 'https:'].includes(new URL(url).protocol) ? esc(url) : '#'; } catch { return '#'; } }
 function priceLabel(brand) { return brand.priceVerified ? esc(brand.priceTier) : 'Price under review'; }
+function namePrice(brand) { return `<span class="name-price" aria-label="${brand.priceVerified ? 'Price tier: ' + esc(brand.priceTier) : 'Price under review'}">${priceLabel(brand)}</span>`; }
 function syncUrl() {
   const next = new URLSearchParams(location.search);
   [...Object.keys(filters), 'view', 'sort'].forEach(key => next.delete(key));
@@ -48,14 +49,14 @@ function renderFeatured() {
     const brand = catalog.brands.find(value => value.id === item.id);
     if (!brand) return '';
     const link = `href="${esc(profileHref(brand.id))}" data-brand="${esc(brand.id)}" data-featured="true"`;
-    return `<article class="featured-card"><a class="featured-image" ${link} aria-label="View ${esc(brand.name)} brand profile"><img src="${esc(item.image)}" alt="${esc(item.alt)}" width="480" height="720" loading="lazy"></a><div class="featured-body"><p class="featured-credit">Outfit image from LuxeMix</p><h3><a ${link}>${esc(brand.name)}</a></h3><p>${item.count} ${item.count === 1 ? 'look featuring' : 'looks featuring'} ${esc(brand.name)} pieces</p><a class="profile-cta" ${link}>View brand profile <span aria-hidden="true">→</span></a></div></article>`;
+    return `<article class="featured-card"><a class="featured-image" ${link} aria-label="View ${esc(brand.name)} brand profile"><img src="${esc(item.image)}" alt="${esc(item.alt)}" width="${item.width}" height="${item.height}" loading="lazy"></a><div class="featured-body"><p class="featured-credit">Outfit image from LuxeMix</p><div class="name-and-price"><h3><a ${link}>${esc(brand.name)}</a></h3>${namePrice(brand)}</div><p>${item.count} ${item.count === 1 ? 'look featuring' : 'looks featuring'} ${esc(brand.name)} pieces</p><a class="profile-cta" ${link}>View brand profile <span aria-hidden="true">→</span></a></div></article>`;
   }).join('');
 }
 function brandCard(brand) {
   const [cover, ink] = colors[brand.worlds[0]] || ['#e5ded2','#594d3f'];
   return `<article class="brand-card" data-record="${esc(brand.id)}">
-    <a class="brand-cover ${brand.image ? 'has-photo' : ''}" href="${esc(profileHref(brand.id))}" data-brand="${esc(brand.id)}" aria-label="View ${esc(brand.name)} brand profile" style="--cover:${cover};--cover-ink:${ink}">${brand.image ? `<img class="brand-photo" src="${safeLink(brand.image)}" alt="${esc(brand.imageAlt || `Existing style reference for ${brand.name}; not a brand product photo`)}" width="600" height="500" loading="lazy" decoding="async">` : ''}<span class="cover-label">${esc(brand.worlds.join(' · '))}</span><div class="cover-title"><h3 class="brand-title">${esc(brand.name)}</h3><span class="photo-caption">${brand.image ? (brand.imageKind === 'brand-product' ? 'From the brand' : 'Style reference') : 'Photo to come'}</span></div></a>
-    <div class="brand-body"><div class="brand-meta"><span>${esc(brand.location || 'Explore the collection')}</span><span class="price-badge ${brand.priceVerified ? '' : 'pending'}">${priceLabel(brand)}</span></div>
+    <a class="brand-cover ${brand.image ? 'has-photo' : ''}" href="${esc(profileHref(brand.id))}" data-brand="${esc(brand.id)}" aria-label="View ${esc(brand.name)} brand profile" style="--cover:${cover};--cover-ink:${ink}">${brand.image ? `<img class="brand-photo" src="${safeLink(brand.image)}" alt="${esc(brand.imageAlt || `Existing style reference for ${brand.name}; not a brand product photo`)}" width="600" height="500" loading="lazy" decoding="async">` : ''}<span class="cover-label">${esc(brand.worlds.join(' · '))}</span><div class="cover-title"><div class="name-and-price"><h3 class="brand-title">${esc(brand.name)}</h3>${namePrice(brand)}</div><span class="photo-caption">${brand.image ? (brand.imageKind === 'brand-product' ? 'From the brand' : 'Style reference') : 'Photo to come'}</span></div></a>
+    <div class="brand-body"><div class="brand-meta"><span>${esc(brand.location || 'Explore the collection')}</span></div>
     <p class="brand-description">${esc(brand.description)}</p><div class="tags">${tags(brand.tags['Product strengths'].slice(0, 3))}</div>
     ${brand.name === 'Ille de Cocos' ? '<p class="status-note">Current shop availability unconfirmed</p>' : ''}
     <div class="brand-actions"><a class="profile-cta" href="${esc(profileHref(brand.id))}" data-brand="${esc(brand.id)}" aria-label="View ${esc(brand.name)} brand profile">View brand profile <span aria-hidden="true">→</span></a></div></div></article>`;
