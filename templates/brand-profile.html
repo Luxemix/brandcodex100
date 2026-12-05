@@ -15,7 +15,7 @@
   {{favicon_html}}
   <link rel="stylesheet" href="/directory.css">
   <link rel="stylesheet" href="/site-shell.css?v=20261031-navigation">
-  <link rel="stylesheet" href="/brands/profile.css?v=20261201">
+  <link rel="stylesheet" href="/brands/profile.css?v=20261203-price">
 </head>
 <body data-brand-id="{{brand_id}}">
   <a class="skip" href="#main">Skip to content</a>
@@ -26,12 +26,11 @@
   <main id="main" class="shell">
     <a id="profile-back" class="back" href="/#directory">← Back to Browse Brands</a>
     <p class="eyebrow">Brand profile</p>
-    <h1>{{brand_name}}</h1>
+    <div class="profile-heading"><h1>{{brand_name}}</h1><span class="profile-price" aria-label="{{price_label}}">{{price_tier}}</span></div>
     <p class="intro">{{brand_description}}</p>
     <div class="profile-grid">
       <div class="profile-media">{{brand_media_html}}</div>
       <div class="profile-copy">
-        <p>{{price_label}}</p>
         {{aesthetics_html}}
         {{occasions_html}}
         {{editorial_html}}

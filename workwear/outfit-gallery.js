@@ -1,7 +1,7 @@
 (() => {
   'use strict';
   const track = document.getElementById('wwTrack');
-  const slides = [...track.querySelectorAll('.ww-slide')];
+  let slides = [...track.querySelectorAll('.ww-slide')];
   const previous = document.getElementById('wwPrev');
   const next = document.getElementById('wwNext');
   const status = document.getElementById('gallery-position');
@@ -13,8 +13,9 @@
   const zoom = document.getElementById('gallery-zoom');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let current = 0, opener, priorHash = '';
-  const step = () => slides[1].offsetLeft - slides[0].offsetLeft;
+  const step = () => slides.length > 1 ? slides[1].offsetLeft - slides[0].offsetLeft : track.clientWidth;
   function updatePosition() {
+    if (!slides.length) { status.textContent = 'No published looks yet'; previous.disabled = next.disabled = true; return; }
     const first = Math.round(track.scrollLeft / step());
     const count = Math.max(1, Math.floor((track.clientWidth + 18) / step()));
     const last = Math.min(slides.length, first + count);
@@ -37,7 +38,7 @@
     else detail.textContent = slide.querySelector('figcaption p')?.textContent || '';
     canvas.classList.remove('zoomed'); zoom.textContent = 'Zoom in'; zoom.setAttribute('aria-pressed','false');
     const shopping = document.getElementById('dialog-shop');
-    shopping.hidden = !slide.id.startsWith('LM-W');
+    shopping.hidden = !slide.querySelector('.gallery-shop');
     shopping.href = slide.querySelector('.gallery-shop')?.href || '';
     shopping.dataset.lookId = slide.id;
     document.getElementById('dialog-counter').textContent = `${current + 1} of ${slides.length}`;
@@ -46,7 +47,7 @@
     history.replaceState(null, '', '#' + slide.id);
   }
   function openLook(index, source) {
-    priorHash = location.hash.startsWith('#LM-W') || location.hash.startsWith('#existing-look-') ? '' : location.hash;
+    priorHash = slides.some(slide => location.hash === '#' + slide.id) ? '' : location.hash;
     opener = source;
     renderLook(index);
     dialog.showModal();
@@ -59,7 +60,21 @@
     if (event.target !== track || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
     event.preventDefault(); moveGallery(event.key === 'ArrowRight' ? 1 : -1);
   });
-  track.querySelectorAll('.look-open').forEach(button => button.addEventListener('click', () => openLook(+button.dataset.index, button)));
+  track.addEventListener('click', event => {const button = event.target.closest('.look-open'); if (button) openLook(+button.dataset.index, button);});
+  document.addEventListener('workwear:updated', () => {
+    const selected = slides[current]?.id;
+    slides = [...track.querySelectorAll('.ww-slide')];
+    if (dialog.open) {
+      const index = slides.findIndex(slide => slide.id === selected);
+      if (index < 0) dialog.close(); else renderLook(index);
+    }
+    const requested = new URLSearchParams(location.search).get('look');
+    const returning = slides.find(slide => slide.id === requested);
+    if (returning) track.scrollLeft = returning.offsetLeft - slides[0].offsetLeft;
+    const linked = slides.findIndex(slide => '#' + slide.id === location.hash);
+    if (linked >= 0 && !dialog.open) openLook(linked, slides[linked].querySelector('button'));
+    updatePosition();
+  });
   document.getElementById('close-look').addEventListener('click', () => dialog.close());
   zoom.addEventListener('click', () => {
     const enlarged = canvas.classList.toggle('zoomed'); zoom.textContent = enlarged ? 'Fit image' : 'Zoom in'; zoom.setAttribute('aria-pressed',String(enlarged));
