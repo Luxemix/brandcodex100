@@ -12,8 +12,10 @@
   }
   async function start() {
     await load('discovery-state.js', 'BCDiscoveryStore');
-    await load('discovery-invite.js', 'BCDiscoveryInvite');
     await load('discovery-client.js', 'BCDiscovery');
+    const catalog = await BCDiscovery.catalog();
+    if (!catalog.email_enabled && !new URLSearchParams(location.search).has('discovery_preview')) return;
+    await load('discovery-invite.js', 'BCDiscoveryInvite');
     await load('discovery-controls.js');
   }
   start().catch(() => {

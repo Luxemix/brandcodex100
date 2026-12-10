@@ -11,7 +11,7 @@
     } catch { status.textContent = 'We could not request a link. Please try again later.'; }
     finally { button.disabled = false; }
   });
-  function stopped() { status.textContent = 'Brand Codex discovery emails are stopped.'; form.hidden = true; stop.hidden = true; }
+  function stopped() { status.textContent = 'Brand Codex discovery emails are stopped. An email already being sent may still arrive.'; form.hidden = true; stop.hidden = true; }
   try {
     const token = new URLSearchParams(location.hash.slice(1)).get('token');
     if (token) history.replaceState(null, '', location.pathname);

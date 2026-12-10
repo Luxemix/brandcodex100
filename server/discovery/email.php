@@ -15,7 +15,9 @@ function bc_email(array $subscription, array $delivery, array $content): array
     $html = '<div style="background:#faf9f6;color:#1a1a2e;padding:24px;font:16px/1.6 Arial,sans-serif;max-width:600px;margin:auto">';
     $html .= '<h1 style="font:32px Georgia,serif">Brand Codex</h1>';
     $html .= $looks ? '<p>Looks connected to your saved choices.</p>' : '<p>Your Brand Codex email preferences are ready to review.</p>';
-    if (!$looks && !$allowed) $html .= '<p>There are no matching looks published yet. We’ll email when new looks match your choices.</p>';
+    if (!$looks && !$allowed) $html .= array_sum(array_map('count', bc_preferences($preferences, $content)))
+        ? '<p>There are no matching looks published yet. We’ll email when new looks match your choices.</p>'
+        : '<p>No email interests are selected. You can review your choices using the link below.</p>';
     foreach ($looks as $look) {
         $html .= '<section style="margin:28px 0"><h2 style="font:26px Georgia,serif">' . $escape($look['label']) . '</h2>';
         if ($look['image']) $html .= '<a href="' . $escape($look['url']) . '"><img src="' . $escape($look['image']) . '" alt="' . $escape($look['label']) . '" width="420" style="display:block;width:100%;max-width:420px;height:auto"></a>';
