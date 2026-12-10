@@ -11,9 +11,9 @@
     if (!/^[a-f0-9]{64}$/.test(state.device || '')) { state.device = random(); write(state); }
     return state.device;
   }
-  async function request(action, body = {}, authenticated = true) {
+  async function request(action, body = {}, authenticated = true, device = null) {
     const headers = {'Content-Type': 'application/json'};
-    if (authenticated) headers.Authorization = 'Bearer ' + token();
+    if (authenticated) headers.Authorization = 'Bearer ' + (device || token());
     const response = await fetch(endpoint, {method:'POST', headers, credentials:'omit', referrerPolicy:'no-referrer',
       body:JSON.stringify({action, ...body}), signal:AbortSignal.timeout(35000)});
     const result = await response.json();
@@ -60,8 +60,9 @@
   }
   function invite(context) { BCDiscoveryInvite.open(context, subscribe); }
   async function exchange(linkToken) {
-    const result = await request('exchange', {token:linkToken});
-    const state = read(); state.optedIn = true; state.authenticated = true; write(state); return result;
+    const device = random(), result = await request('exchange', {token:linkToken}, true, device);
+    const state = read(); Object.assign(state, {device, optedIn:true, authenticated:true, pending:[], revision:Date.now()});
+    write(state); window.dispatchEvent(new Event('bc:email-change')); return result;
   }
   async function stop() {
     const result = await request('stop'); const state = read();

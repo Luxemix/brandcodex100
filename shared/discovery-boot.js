@@ -6,7 +6,7 @@
   async function load(file, globalName) {
     if (globalName && window[globalName]) return;
     await new Promise((resolve, reject) => {
-      const script = document.createElement('script'); script.src = root + file + '?v=20261210';
+      const script = document.createElement('script'); script.src = root + file + '?v=20261210c';
       script.onload = resolve; script.onerror = reject; document.head.append(script);
     });
   }
