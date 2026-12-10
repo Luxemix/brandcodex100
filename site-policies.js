@@ -7,4 +7,4 @@ const legalContent = {
 document.addEventListener('click', event => { const button = event.target.closest('[data-legal]'); if (button && legalContent[button.dataset.legal]) { document.getElementById('legalContent').innerHTML = legalContent[button.dataset.legal]; document.getElementById('legal-dialog').showModal(); } });
 document.getElementById('legal-close').addEventListener('click', () => document.getElementById('legal-dialog').close());
 
-(() => { const script = document.createElement('script'); script.src = '/shared/discovery-boot.js?v=20261210'; document.head.append(script); })();
+(() => { const script = document.createElement('script'); script.src = '/shared/discovery-boot.js?v=20261210c'; document.head.append(script); })();
