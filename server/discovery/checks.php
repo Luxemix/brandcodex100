@@ -24,7 +24,7 @@ check(bc_matches(array_merge($empty, ['categories' => ['travel']]), $content) ==
 $pairs = json_decode((string) file_get_contents(__DIR__ . '/approved-similar-brands.json'), true);
 check($pairs === ['toteme' => ['the-row','vince','max-mara'], 'dissh' => ['cos','aritzia','everlane'], 'zimmermann' => ['cult-gaia']], 'only seven approved directional pairs');
 check(bc_https('javascript:alert(1)') === '' && bc_https('https://evil.example/img.jpg', true) === '', 'unsafe links and external images rejected');
-check(bc_assignment('window.Test = {"a":"brace } and \\\" quote", "b":{}}; more', 'Test')['b'] === [], 'JSON scanner preserves quoted braces');
+check(bc_assignment('window.Test = ' . json_encode(['a' => 'brace } and " quote', 'b' => []]) . '; more', 'Test')['b'] === [], 'JSON scanner preserves quoted braces');
 $counts = [];
 foreach ($content['looks'] as $look) foreach ($look['brands'] as $brand) $counts[$brand] = ($counts[$brand] ?? 0) + 1;
 echo json_encode(['checks' => $passed, 'looks' => count($content['looks']), 'brands_with_looks' => count($counts), 'brand_look_connections' => array_sum($counts), 'tibi' => $tibi]) . "\n";

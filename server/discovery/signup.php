@@ -63,7 +63,7 @@ function bc_update_preferences(array $auth, array $body): array
                 if (isset($body['change'])) {
                     $change = $body['change']; $kind = $change['kind'] ?? ''; $id = $change['id'] ?? '';
                     if (!in_array($kind, ['looks', 'brands', 'categories'], true) || !is_string($id) ||
-                        !isset($content[$kind][$id]) || !is_bool($change['selected'] ?? null)) throw new InvalidArgumentException('Invalid selection.');
+                        (!isset($content[$kind][$id]) && ($change['selected'] ?? true)) || !is_bool($change['selected'] ?? null)) throw new InvalidArgumentException('Invalid selection.');
                     $preferences[$kind] = array_values(array_diff($preferences[$kind], [$id]));
                     if ($change['selected']) $preferences[$kind][] = $id;
                 } else $preferences = array_merge($preferences, bc_preferences($body['preferences'] ?? [], $content));

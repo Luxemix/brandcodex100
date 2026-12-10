@@ -7,6 +7,16 @@ try {
     $body = bc_request(); $action = $body['action'] ?? '';
     bc_rate_limit('requests', $_SERVER['REMOTE_ADDR'] ?? 'unknown', 120, 60);
     if ($action === 'catalog') bc_reply(bc_content());
+    if ($action === 'recover') {
+        bc_rate_limit('recovery-ip', $_SERVER['REMOTE_ADDR'] ?? 'unknown', 5, 3600);
+        $email = strtolower(trim(is_string($body['email'] ?? null) ? $body['email'] : ''));
+        if (strlen($email) > 254 || !filter_var($email, FILTER_VALIDATE_EMAIL)) throw new InvalidArgumentException('Enter an email address.');
+        bc_rate_limit('recovery-email', $email, 2, 86400);
+        $db = bc_database(); $table = bc_table('subscriptions');
+        $row = $db->get_row($db->prepare("SELECT id FROM $table WHERE email_hash = %s AND status = 'active'", bc_hash($email)), ARRAY_A);
+        if ($row) bc_queue((int) $row['id'], [], 'preferences:' . gmdate('Y-m-d'));
+        bc_reply(['status' => 'requested']);
+    }
     $header = $_SERVER['HTTP_AUTHORIZATION'] ?? $_SERVER['REDIRECT_HTTP_AUTHORIZATION'] ?? '';
     $device = str_starts_with($header, 'Bearer ') ? substr($header, 7) : '';
     if ($action === 'subscribe') {
