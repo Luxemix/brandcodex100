@@ -3,7 +3,7 @@
   const store = BCDiscoveryStore, api = BCDiscovery;
   const groups = {look:'looks', brand:'brands', category:'categories'};
   const names = {look:['Save look','Saved look'],brand:['Favorite brand','Favorite brand saved'],category:['Follow category','Following category']};
-  const style = document.createElement('link'); style.rel = 'stylesheet'; style.href = '/shared/discovery-style.css?v=20261210'; document.head.append(style);
+  const style = document.createElement('link'); style.rel = 'stylesheet'; style.href = '/shared/discovery-style.css?v=20261210b'; document.head.append(style);
   const toast = document.createElement('p'); toast.className = 'bc-choice-status bc-choice-toast'; toast.setAttribute('role','status'); document.body.append(toast);
   let timer;
   function announce(message) { toast.textContent = message; clearTimeout(timer); timer = setTimeout(() => { toast.textContent = ''; }, 7000); }

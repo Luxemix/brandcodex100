@@ -1,5 +1,6 @@
 .bc-choice{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin:10px 6px 10px 0;padding:9px 14px;border:1px solid #9a7847;border-radius:4px;background:#faf9f6;color:#1a1a2e;font:500 14px/1.4 'DM Sans',Arial,sans-serif;text-decoration:none;cursor:pointer}
 .bc-choice[aria-pressed=true]{background:#1a1a2e;color:#faf9f6}.bc-choice:focus-visible,.bc-preferences a:focus-visible{outline:3px solid #9a7847;outline-offset:4px}.bc-choice:disabled{cursor:wait;opacity:.65}
+.bc-choice[hidden]{display:none!important}
 .bc-choice-status{font:14px/1.5 'DM Sans',Arial,sans-serif;color:#1a1a2e;padding:8px 0}.bc-choice-status:empty{display:none}
 .bc-follows{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:16px 0}.bc-follows p{flex-basis:100%;margin:0}
 .bc-email-controls{padding:16px 0;margin:20px 0;border-top:1px solid #ddd8d0;border-bottom:1px solid #ddd8d0}.bc-email-controls a{color:inherit}
